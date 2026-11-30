@@ -164,7 +164,9 @@ body.sticky-bottom-footer {
     height: 100%;
     max-width: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: left center;
+    transform: scale(1.15);
+    transform-origin: 0% 55%;
     display: block;
   }
 }

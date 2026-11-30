@@ -6,7 +6,7 @@ subtitle: <span class="hero-affiliation">UBC &middot; Computer Engineering</span
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: prof_pic_new.jpg
   image_circular: True # crops the image to make it circular
   more_info: 
 
