@@ -4,6 +4,14 @@
 
 // Typography
 
+body {
+  font-family: $font-sans;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 p,
 h1,
 h2,
@@ -17,6 +25,19 @@ li,
 span,
 strong {
   color: var(--global-text-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: $font-mono;
 }
 
 hr {
@@ -198,7 +219,13 @@ blockquote {
 
 .post-description {
   margin-bottom: 2rem;
-  font-size: 0.875rem;
+  font-size: 0.95rem;
+  color: var(--global-text-color-light);
+
+  &:empty {
+    display: none;
+    margin-bottom: 0;
+  }
 
   a {
     color: inherit;
@@ -216,8 +243,12 @@ blockquote {
 .navbar {
   box-shadow: none;
   border-bottom: 1px solid var(--global-divider-color);
-  background-color: var(--global-bg-color);
-  opacity: 0.95;
+  background-color: var(--global-nav-bg-color);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  min-height: 57px;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 .navbar .dropdown-menu {
@@ -257,17 +288,28 @@ blockquote {
     color: var(--global-text-color);
   }
 
+  .navbar-nav {
+    align-items: center;
+    gap: 0.25rem;
+  }
+
   .navbar-nav .nav-item .nav-link {
-    color: var(--global-text-color);
+    color: var(--global-text-color-light);
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    transition: color 0.15s ease, background-color 0.15s ease;
 
     &:hover {
-      color: var(--global-hover-color);
+      color: var(--global-theme-color);
+      background-color: var(--global-accent-soft);
     }
   }
 
   .navbar-nav .nav-item.active>.nav-link {
-    background-color: inherit;
-    font-weight: bolder;
+    background-color: var(--global-accent-soft);
+    font-weight: 600;
     color: var(--global-theme-color);
 
     &:hover {
@@ -336,13 +378,24 @@ blockquote {
 }
 
 #light-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  border: 0;
-  background-color: inherit;
-  color: var(--global-text-color);
+  margin-left: 0.35rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 
   &:hover {
-    color: var(--global-hover-color);
+    color: var(--global-theme-color);
+    border-color: var(--global-accent-border);
+    background-color: var(--global-accent-soft);
   }
 }
 
@@ -352,15 +405,35 @@ blockquote {
   text-align: center;
 
   .contact-icons {
-    font-size: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 1.35rem;
 
     a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--global-divider-color);
+      background-color: var(--global-card-bg-color);
+      text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+
       i::before {
-        color: var(--global-text-color);
-        transition-property: all 0.2s ease-in-out;
+        color: var(--global-text-color-light);
+        transition: color 0.18s ease;
       }
 
       &:hover {
+        transform: translateY(-2px);
+        border-color: var(--global-accent-border);
+        background-color: var(--global-accent-soft);
+        text-decoration: none;
+
         i::before {
           color: var(--global-theme-color);
         }
@@ -369,7 +442,9 @@ blockquote {
   }
 
   .contact-note {
-    font-size: 0.8rem;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: var(--global-text-color-light);
   }
 }
 
@@ -427,9 +502,24 @@ footer.fixed-bottom {
 
 footer.sticky-bottom {
   border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
+  background-color: var(--global-footer-bg-color);
+  color: var(--global-footer-text-color);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  font-size: 0.825rem;
+
+  .container {
+    color: var(--global-footer-text-color);
+  }
+
+  a {
+    color: var(--global-footer-link-color);
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
+  }
 }
 
 // CV
@@ -598,7 +688,7 @@ footer.sticky-bottom {
 
   .card-item {
     width: auto;
-    margin-bottom: 10px;
+    margin-bottom: 16px;
 
     .row {
       display: flex;
@@ -612,13 +702,41 @@ footer.sticky-bottom {
     margin-bottom: 10px;
   }
 
-  h2.category {
-    color: var(--global-divider-color);
+  .project-category-section {
+    margin-top: 2.25rem;
+
+    &:first-child {
+      margin-top: 0.5rem;
+    }
+  }
+
+  .category-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
     border-bottom: 1px solid var(--global-divider-color);
-    padding-top: 0.5rem;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    text-align: right;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.35rem;
+  }
+
+  h2.category {
+    color: var(--global-text-color);
+    border-bottom: none;
+    padding-top: 0;
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    text-transform: capitalize;
+    text-align: left;
+  }
+
+  .category-count {
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    color: var(--global-text-muted);
+    white-space: nowrap;
   }
 }
 

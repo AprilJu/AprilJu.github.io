@@ -3,88 +3,105 @@ layout: default
 ---
 
 <!-- about.html -->
-      <div class="post">
-        <header class="post-header">
+<div class="post about-page">
+  <section class="hero-section">
+    <div class="hero-header">
+      <div class="hero-identity">
+        <header class="post-header hero-title-block">
           <h1 class="post-title">
             {% if site.title == "blank" -%}<span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }} {{ site.last_name }}{%- else -%}{{ site.title }}{%- endif %}
           </h1>
-          <p class="desc">{{ page.subtitle }}</p>
+          {% if page.subtitle %}
+          <p class="desc hero-subtitle">{{ page.subtitle }}</p>
+          {% endif %}
         </header>
 
-        <article>
-              
-          {% if page.profile -%}
-          <div class="profile float-{%- if page.profile.align == 'left' -%}left{%- else -%}right{%- endif -%}" style="margin-bottom: 80px">
-            {%- if page.profile.image %}
-              {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
-              <img src="{{ profile_image_path }}" alt="Profile Image" class="img-fluid z-depth-1 circle" style="width: 150px; height: 200px;">
+        <div class="hero-focus-tags" aria-label="Engineering focus areas">
+          <span class="focus-tag">HPC &amp; Simulation</span>
+          <span class="focus-tag">GPU / AI Systems</span>
+          <span class="focus-tag">Computational Kinematics</span>
+          <span class="focus-tag">Robotics &amp; Control</span>
+        </div>
 
-              
+        <div class="hero-bio">
+          {{ content }}
+        </div>
+      </div>
 
-              {% if page.profile.image_circular %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded-circle" -%}
-                {% else %}
-                {%- assign profile_image_class = "img-fluid z-depth-1 rounded" -%}
-              {% endif %} 
-            {% endif -%}
-            {%- if page.profile.more_info %}
-            <div class="more-info">
-              {{ page.profile.more_info }}
-            </div>
-            {%- endif %}
+      {% if page.profile -%}
+      <div class="hero-profile">
+        {%- if page.profile.image %}
+          {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
+          {% if page.profile.image_circular %}
+            {%- assign profile_image_class = "hero-avatar hero-avatar-circle" -%}
+          {% else %}
+            {%- assign profile_image_class = "hero-avatar hero-avatar-rounded" -%}
+          {% endif %}
+          <div class="{{ profile_image_class }}">
+            <img src="{{ profile_image_path | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }} profile photo">
           </div>
-          {%- endif %}
+        {% endif -%}
+        {%- if page.profile.more_info %}
+        <div class="more-info">
+          {{ page.profile.more_info }}
+        </div>
+        {%- endif %}
+      </div>
+      {%- endif %}
+    </div>
+  </section>
 
-          <div class="clearfix">
-            {{ content }}
-          </div>
+  {% if page.projects -%}
+  <section class="section-block">
+    <div class="section-header">
+      <h2><a href="{{ '/projects/' | relative_url }}">Projects</a></h2>
+      <a class="section-link" href="{{ '/projects/' | relative_url }}">View all <i class="fas fa-arrow-right"></i></a>
+    </div>
+    {% include_relative project_ex.md %}
+  </section>
+  {%- endif %}
 
-          <!-- Selected papers -->
-          {% if page.projects -%}
-          <h2><a href="{{ '/projects/' | relative_url }}" style="color: inherit;">projects</a></h2>
-          {%- endif %}
+  {% if page.selected_papers -%}
+  <section class="section-block">
+    <div class="section-header">
+      <h2><a href="{{ '/publications/' | relative_url }}">Publications</a></h2>
+      <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications <i class="fas fa-arrow-right"></i></a>
+    </div>
+    {%- include selected_papers.html %}
+  </section>
+  {%- endif %}
 
-          {% capture projects_content %}
-          {% include_relative project_ex.md %}
-          {% endcapture %}
-          {{ projects_content | markdownify }}
+  <section class="section-block">
+    <div class="section-header">
+      <h2><a href="{{ '/cv/' | relative_url }}">CV</a></h2>
+      <a class="section-link" href="{{ '/cv/' | relative_url }}">Open CV page <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="row cv-preview-grid">
+      <div class="col-12 col-md-6 mb-3 mb-md-0">
+        <div class="cv-page-frame">
+          {% include figure.html path="assets/img/Ubc_Ju_CV2025_00.png" title="Yiran (April) Ju CV - Page 1" class="img-fluid" zoomable=true %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="cv-page-frame">
+          {% include figure.html path="assets/img/Ubc_Ju_CV2025_01.png" title="Yiran (April) Ju CV - Page 2" class="img-fluid" zoomable=true %}
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <br> <!-- This adds a blank space -->
-
-          <!-- Selected papers -->
-          {% if page.selected_papers -%}
-            <h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit;">publications</a></h2>
-            {%- include selected_papers.html %}
-          {%- endif %}
-
-          
-          <h2><a href="{{ '/cv/' | relative_url }}" style="color: inherit;">cv</a></h2>
-          
-
-          <div class="row">
-            <div class="col-sm mt-3 mt-md-0">
-                {% include figure.html path="assets/img/Ubc_Ju_CV2025_00.png" title="Ubc_Ju_CV1" class="img-fluid rounded z-depth-1" %}
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-sm mt-3 mt-md-0">
-                {% include figure.html path="assets/img/Ubc_Ju_CV2025_01.png" title="Ubc_Ju_CV2" class="img-fluid rounded z-depth-1" %}
-            </div>
-           </div>
-
-          <!-- Social -->
-          {%- if page.social %}
-            <div class="social">
-              <div class="contact-icons">
-                {% include social.html %}
-              </div>
-
-              <div class="contact-note">
-                {{ site.contact_note }}
-              </div>
-
-            </div>
-          {%- endif %}
-        </article>
-
+  {%- if page.social %}
+  <section class="social-block">
+    <div class="social">
+      <div class="contact-icons">
+        {% include social.html %}
+      </div>
+      {% if site.contact_note %}
+      <div class="contact-note">
+        {{ site.contact_note }}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  {%- endif %}
 </div>

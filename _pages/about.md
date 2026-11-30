@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>UBC</a> april20190710@gmail.com.
+subtitle: <span class="hero-affiliation">UBC &middot; Computer Engineering</span> <span class="hero-dot">&middot;</span> <a href="mailto:april20190710@gmail.com">april20190710@gmail.com</a>
 
 profile:
   align: right
