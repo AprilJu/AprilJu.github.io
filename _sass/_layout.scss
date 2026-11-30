@@ -140,7 +140,11 @@ body.sticky-bottom-footer {
     font-size: 1.02rem;
     line-height: 1.7;
     color: var(--global-text-color);
-    margin-bottom: 0;
+    margin-bottom: 0.85rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 }
 
